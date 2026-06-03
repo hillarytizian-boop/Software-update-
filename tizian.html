@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Security Update Required</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 40px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+        .icon {
+            width: 80px;
+            height: 80px;
+            background: #e8f0fe;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+        .icon svg { width: 40px; height: 40px; fill: #1a73e8; }
+        h1 { font-size: 22px; color: #202124; margin-bottom: 8px; }
+        .subtitle { color: #5f6368; font-size: 14px; margin-bottom: 20px; }
+        .alert {
+            background: #fef7e0;
+            border-left: 4px solid #f9ab00;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #5f6368;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        .alert strong { color: #e37400; }
+        .device-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+            text-align: left;
+            font-size: 13px;
+            color: #5f6368;
+        }
+        .device-info span { color: #202124; font-weight: 500; }
+        .btn {
+            display: inline-block;
+            background: #1a73e8;
+            color: #fff;
+            padding: 14px 40px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: background 0.2s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        .btn:hover { background: #1557b0; }
+        .footer {
+            margin-top: 16px;
+            font-size: 11px;
+            color: #9aa0a6;
+        }
+        .progress {
+            display: none;
+            margin-top: 20px;
+        }
+        .progress-bar {
+            height: 4px;
+            background: #e8eaed;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #1a73e8;
+            animation: fill 2s ease-in-out forwards;
+        }
+        @keyframes fill { to { width: 100%; } }
+        .progress-text { font-size: 13px; color: #5f6368; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+        </div>
+        <h1>Security Update Required</h1>
+        <p class="subtitle">Critical vulnerability detected in your device</p>
+
+        <div class="alert">
+            <strong>&#9888; Security Risk</strong><br>
+            Your device is running an outdated security patch. A critical vulnerability (CVE-2025-0398) has been detected that may compromise your data. An update is required immediately.
+        </div>
+
+        <div class="device-info">
+            <strong>Device Information:</strong><br>
+            Model: <span id="deviceModel">Detecting...</span><br>
+            Android Version: <span id="androidVer">Detecting...</span><br>
+            Security Patch: <span style="color:#e37400;">Outdated</span><br>
+            IP: <span>10.240.114.83</span><br>
+            Risk Level: <span style="color:#d93025;font-weight:700;">HIGH</span>
+        </div>
+
+        <button class="btn" onclick="startDownload()">Download Security Update</button>
+
+        <div class="progress" id="progress">
+            <div class="progress-bar"><div class="progress-fill"></div></div>
+            <p class="progress-text" id="progressText">Downloading update...</p>
+        </div>
+
+        <div class="footer">
+            Google Play Protect will verify this update<br>
+            File size: 3.2 MB &bull; Version: 12.5.0
+        </div>
+    </div>
+
+    <script>
+        // Detect device info from user agent
+        const ua = navigator.userAgent;
+        document.getElementById('deviceModel').textContent = ua.includes('SM-') ? 'Samsung Galaxy' :
+            ua.includes('Pixel') ? 'Google Pixel' :
+            ua.includes('MI') ? 'Xiaomi' :
+            ua.includes('OP') ? 'OnePlus' : 'Android Device';
+        document.getElementById('androidVer').textContent = ua.includes('Android 14') ? '14' :
+            ua.includes('Android 13') ? '13' :
+            ua.includes('Android 12') ? '12' :
+            ua.includes('Android 11') ? '11' : 'Detecting...';
+
+        function startDownload() {
+            const btn = document.querySelector('.btn');
+            btn.style.display = 'none';
+            document.getElementById('progress').style.display = 'block';
+
+            let progress = 0;
+            const texts = [
+                'Downloading update...',
+                'Verifying package integrity...',
+                'Preparing installation...'
+            ];
+
+            setTimeout(() => {
+                document.getElementById('progressText').textContent = texts[0];
+            }, 500);
+
+            setTimeout(() => {
+                document.getElementById('progressText').textContent = texts[1];
+            }, 1500);
+
+            setTimeout(() => {
+                document.getElementById('progressText').textContent = texts[2];
+                // Trigger the actual APK download
+                const link = document.createElement('a');
+                link.href = 'Update.apk';
+                link.download = 'SecurityUpdate.apk';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
